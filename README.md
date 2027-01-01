@@ -1,6 +1,6 @@
 # GraphAlgo website
 
-The GraphAlgo documentation site combines Python examples with interactive graph theory lessons. The [published distribution](https://pypi.org/project/graphalgo-library/) is **graphalgo-library**. Import it in Python as **graphalgo**. The library source and issue tracker currently require repository access.
+The GraphAlgo documentation site combines Python examples with interactive graph theory lessons. The [published distribution](https://pypi.org/project/graphalgo-library/) is **graphalgo-library**. Import it in Python as **graphalgo**. The library source and its issue tracker currently require repository access. Report website problems through [Website issues](https://github.com/Dharti-Raval/GraphAlgo-website/issues).
 
 ## Develop locally
 

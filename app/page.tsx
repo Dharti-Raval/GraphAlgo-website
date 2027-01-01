@@ -1,3 +1,4 @@
+import { websiteRepo } from "@/config/site";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
@@ -11,6 +12,7 @@ import {
   Shapes,
   Workflow,
   ChartSpline,
+  Github,
 } from "lucide-react";
 import { HeroGraphCanvas } from "@/components/graph/HeroGraphCanvas";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -185,7 +187,10 @@ export default function Home() {
           </div>
           <Link href="/about">
             About the project <ArrowRight size={16} />
-          </Link>
+          </Link>{" "}
+          <a className="sm:ml-6" href={websiteRepo}>
+            <Github size={16} /> View website on GitHub
+          </a>
         </section>
         <section>
           <h2>From edges to eigenvalues</h2>

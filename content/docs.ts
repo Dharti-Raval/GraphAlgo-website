@@ -950,7 +950,7 @@ assert copy.edges() == g.edges()`,
         callout: {
           tone: "note",
           title: "Repository access",
-          body: "The source and issue tracker require GitHub access. The contact page can prepare a report for the maintainer. With access, follow CONTRIBUTING.md in the library checkout.",
+          body: "For errors in the site, use Website issues in the footer. The Python library repository and its tracker require access. The contact page can prepare a report for the maintainer. With access, follow CONTRIBUTING.md in the library checkout.",
         },
       },
       {

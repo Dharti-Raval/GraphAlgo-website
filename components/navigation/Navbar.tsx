@@ -4,7 +4,7 @@ import { Github, ExternalLink, Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, websiteRepo } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { GraphAlgoLogo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -103,9 +103,9 @@ export function Navbar() {
 
             <a
               className="hidden sm:block p-2"
-              title="Maintainer on GitHub"
-              href="https://github.com/Dharti-Raval"
-              aria-label="Maintainer on GitHub"
+              title="Website source on GitHub"
+              href={websiteRepo}
+              aria-label="Website source on GitHub"
             >
               <Github size={21} />
             </a>
@@ -162,6 +162,12 @@ export function Navbar() {
                   </Link>
                 ),
               )}
+              <a
+                className="px-3 py-2 text-sm text-muted sm:hidden"
+                href={websiteRepo}
+              >
+                Website on GitHub ↗
+              </a>
             </div>
           </nav>
         )}

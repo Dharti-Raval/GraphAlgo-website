@@ -18,6 +18,7 @@ const normalizedBasePath =
     ? `/${rawBasePath.replace(/^\/+|\/+$/g, "")}`
     : "";
 
+export const websiteRepo = "https://github.com/Dharti-Raval/GraphAlgo-website";
 export const siteConfig = {
   name: "GraphAlgo",
   title: "GraphAlgo — Advanced Graph Theory Library for Python",
@@ -73,8 +74,13 @@ export const siteConfig = {
         },
         { label: "Contributing", href: "/docs/contributing" },
         {
-          label: "GitHub profile",
-          href: "https://github.com/Dharti-Raval",
+          label: "Website on GitHub",
+          href: websiteRepo,
+          external: true,
+        },
+        {
+          label: "Website issues",
+          href: websiteRepo + "/issues",
           external: true,
         },
         { label: "MIT License", href: "/about#license" },
