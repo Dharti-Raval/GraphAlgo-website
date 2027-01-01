@@ -34,7 +34,7 @@ export function DeferredWorkbench() {
   }, []);
 
   return (
-    <div ref={container} className={ready ? undefined : "min-h-[32rem]"}>
+    <div ref={container} className="min-h-[32rem]">
       {ready ? (
         <Workbench />
       ) : (

@@ -1,4 +1,4 @@
-name: Safari compatibility
+name: Safari and Lighthouse
 on:
   workflow_dispatch:
   workflow_run:
@@ -13,8 +13,8 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: python -m pip install "selenium>=4.28,<5"
@@ -25,3 +25,29 @@ jobs:
         with:
           name: safari-failure
           path: safari.png
+  lighthouse:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Measure mobile homepage three times
+        run: |
+          npm install --no-save lighthouse@13.9.1
+          for i in 1 2 3; do
+            ./node_modules/.bin/lighthouse https://dharti-raval.github.io/GraphAlgo-website/ --quiet --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="./report-$i.json"
+          done
+          node <<'JS'
+          const reports = [1, 2, 3].map(i => require('./report-' + i + '.json'));
+          for (const key of ['performance','accessibility','best-practices','seo']) {
+            const scores = reports.map(report => Math.round(report.categories[key].score * 100));
+            const median = [...scores].sort((a,b)=>a-b)[1];
+            console.log('::notice::Mobile ' + key + ' scores ' + scores.join(', ') + ' (median ' + median + ')');
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lighthouse
+          path: report-*.json

@@ -267,13 +267,13 @@ export function CodeBlock({
                     : [{ type: "plain" as const, text: line }];
 
               return (
-                <div key={lineIdx} className="table-row">
+                <span key={lineIdx} className="block min-h-6">
                   {showLineNumbers && (
-                    <span className="table-cell select-none pr-4 text-right text-xs text-slate-400">
+                    <span className="inline-block w-12 select-none pr-4 text-right text-xs text-slate-400">
                       {lineIdx + 1}
                     </span>
                   )}
-                  <span className="table-cell whitespace-pre">
+                  <span className="whitespace-pre">
                     {tokens.length === 0 ? "\n" : null}
                     {tokens.map((tok, tokIdx) =>
                       tok.type === "plain" ? (
@@ -285,7 +285,7 @@ export function CodeBlock({
                       )
                     )}
                   </span>
-                </div>
+                </span>
               );
             })}
           </code>

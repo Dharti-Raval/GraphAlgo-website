@@ -1,6 +1,6 @@
 "use client";
 import { Play, Pause, RotateCcw, Maximize2, ChevronDown } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 const points = [
   [57, 204],
@@ -42,6 +42,16 @@ export function HeroGraphCanvas() {
     [step, setStep] = useState(5),
     [run, setRun] = useState(false),
     [hover, setHover] = useState(-1);
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = host.current;
+    if (!node || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      node.toggleAttribute("data-paused", !entry.isIntersecting);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const trace = traces[mode],
     active = trace.slice(0, step);
   useEffect(() => {
@@ -54,7 +64,7 @@ export function HeroGraphCanvas() {
     return () => clearTimeout(timer);
   }, [run, step, trace]);
   return (
-    <div className="network">
+    <div ref={host} className="network">
       <svg
         viewBox="0 0 625 398"
         role="img"

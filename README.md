@@ -60,4 +60,5 @@ Pushes to main and manual runs of .github/workflows/deploy-pages.yml build and u
 
 Run the browser suite against the Pages-prefixed export as described above. With playwright-core installed, run `node node_modules/playwright-core/cli.js install firefox webkit`. Set CHANNEL to firefox or webkit for those engines. The default is Chrome. Set LIVE to 1 to test the deployed site instead. The suite checks four viewport widths, search, the theme, workbench loading, interactive graphs, code copying and matrix selection. Only Chromium grants automated clipboard reading.
 
-Run the Safari compatibility workflow from Actions to check the public site in native Safari on a macOS runner. It also runs following a successful deployment workflow on main. Playwright WebKit provides a separate local engine check.
+Run the Safari and Lighthouse workflow from Actions to check the public site in native Safari on a macOS runner. It also runs following a successful deployment workflow on main. Playwright WebKit provides a separate local engine check.
+The Lighthouse job records three mobile homepage runs and publishes the individual JSON reports and median scores.
