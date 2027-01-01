@@ -1,6 +1,14 @@
-import "@fontsource-variable/inter/index.css";
-import "@fontsource-variable/manrope/index.css";
-import "katex/dist/katex.min.css";
+import localFont from "next/font/local";
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+});
+const manrope = localFont({
+  src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-manrope",
+});
 import type { Metadata, Viewport } from "next";
 import { projectConfig } from "@/config/project";
 import { absoluteUrl, siteConfig } from "@/config/site";
@@ -101,7 +109,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
         />
       </head>
-      <body className="min-h-screen font-sans antialiased">
+      <body
+        className={`${inter.variable} ${manrope.variable} min-h-screen font-sans antialiased`}
+      >
         <ThemeProvider>
           <a
             href="#main-content"

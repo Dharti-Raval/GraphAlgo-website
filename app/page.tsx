@@ -1,6 +1,6 @@
 import { websiteRepo } from "@/config/site";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import { DeferredWorkbench } from "@/components/graph/DeferredWorkbench";
 import {
   ArrowRight,
   BookOpen,
@@ -19,9 +19,7 @@ import { CopyButton } from "@/components/ui/CopyButton";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { projectConfig as pkg } from "@/config/project";
 import { algorithms } from "@/content/algorithms";
-const GraphWorkbench = dynamic(() =>
-  import("@/components/graph/GraphWorkbench").then((m) => m.GraphWorkbench),
-);
+
 const topics = [
   [
     Network,
@@ -85,12 +83,13 @@ export default function Home() {
             </p>
             <div className="actions">
               <Link
+                prefetch={false}
                 className="btn-brand"
                 href="/docs/getting-started-quickstart"
               >
                 Get Started <ArrowRight size={17} />
               </Link>
-              <Link href="/docs">
+              <Link prefetch={false} href="/docs">
                 <BookOpen size={18} />
                 Documentation
               </Link>
@@ -112,13 +111,13 @@ export default function Home() {
         <section>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2>Explore the library</h2>
-            <Link href="/features">
+            <Link prefetch={false} href="/features">
               View all features <ArrowRight size={16} />
             </Link>
           </div>
           <div className="topics">
             {topics.map(([Icon, title, body, href]) => (
-              <Link href={href} key={title}>
+              <Link prefetch={false} href={href} key={title}>
                 <div>
                   <Icon size={24} />
                 </div>
@@ -138,7 +137,7 @@ export default function Home() {
               half the direct cost from A to C.
             </p>
             <CodeBlock language="bash" code={pkg.installCommand} />
-            <Link href="/docs/getting-started-quickstart">
+            <Link prefetch={false} href="/docs/getting-started-quickstart">
               Read the quick start <ArrowRight size={16} />
             </Link>
           </div>
@@ -160,7 +159,7 @@ export default function Home() {
             Follow a traversal or inspect a graph matrix. These demonstrations
             run in JavaScript, independently of the Python package.
           </p>
-          <GraphWorkbench />
+          <DeferredWorkbench />
         </section>
         <section>
           <h2>Why GraphAlgo?</h2>
@@ -185,7 +184,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <Link href="/about">
+          <Link prefetch={false} href="/about">
             About the project <ArrowRight size={16} />
           </Link>{" "}
           <a className="sm:ml-6" href={websiteRepo}>
@@ -201,7 +200,7 @@ export default function Home() {
             both edges incident to one vertex of a cycle. Its row and column
             become zero.
           </p>
-          <Link href="/matrices">
+          <Link prefetch={false} href="/matrices">
             Explore graph theory <ArrowRight size={16} />
           </Link>
         </section>

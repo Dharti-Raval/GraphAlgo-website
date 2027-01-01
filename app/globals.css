@@ -84,7 +84,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  text-rendering: optimizeLegibility;
+  text-rendering: auto;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -117,6 +117,7 @@ body {
     #a78bfa 50%,
     #22d3ee 100%
   );
+  -webkit-background-clip: text;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -347,14 +348,14 @@ body {
   --border-rgb: 49 49 75;
 }
 body.font-sans {
-  font-family: "Inter Variable", sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 h1,
 h2,
 h3,
 .wordmark {
-  font-family: "Manrope Variable", sans-serif;
+  font-family: var(--font-manrope), system-ui, sans-serif;
   letter-spacing: -0.035em;
 }
 .wordmark {
@@ -437,6 +438,7 @@ h3,
 .intro h1 span {
   color: var(--accent);
   background: linear-gradient(110deg, #8255fa, #5b36e2);
+  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -812,4 +814,19 @@ main table td:hover {
 :root:not(.dark) .text-gradient-brand {
   background: none;
   color: var(--accent);
+}
+
+/* Skip layout and paint for distant sections. Keep their remembered height
+   when they leave the viewport so returning to a section stays stable. */
+.landing > section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 380px;
+}
+.landing > section:first-child { contain-intrinsic-block-size: auto 620px; }
+.landing > #explorer { contain-intrinsic-block-size: auto 870px; }
+@media (max-width: 640px) {
+  .landing > section:first-child { contain-intrinsic-block-size: auto 1580px; }
+}
+@media print {
+  .landing > section { content-visibility: visible; }
 }

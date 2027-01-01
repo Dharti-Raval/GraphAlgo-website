@@ -46,7 +46,7 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/80 backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link
+          <Link prefetch={false}
             href="/"
             className="shrink-0 rounded-lg focus-visible:outline-accent-cyan"
             aria-label="GraphAlgo home"
@@ -71,7 +71,7 @@ export function Navbar() {
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               ) : (
-                <Link
+                <Link prefetch={false}
                   key={item.href}
                   href={item.href}
                   className={cn(
@@ -148,7 +148,7 @@ export function Navbar() {
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 ) : (
-                  <Link
+                  <Link prefetch={false}
                     key={item.href}
                     href={item.href}
                     className={cn(

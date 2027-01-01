@@ -10,7 +10,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-block">
+            <Link prefetch={false} href="/" className="inline-block">
               <GraphAlgoLogo />
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
@@ -53,7 +53,7 @@ export function Footer() {
                           <ExternalLink className="h-3 w-3" />
                         </a>
                       ) : (
-                        <Link
+                        <Link prefetch={false}
                           href={link.href}
                           className="text-muted transition-colors hover:text-accent-bright"
                         >

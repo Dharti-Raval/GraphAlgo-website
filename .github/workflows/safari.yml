@@ -1,0 +1,27 @@
+name: Safari compatibility
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy GitHub Pages"]
+    branches: [main]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  safari:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "selenium>=4.28,<5"
+      - run: sudo safaridriver --enable
+      - run: python scripts/safari.py
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-failure
+          path: safari.png

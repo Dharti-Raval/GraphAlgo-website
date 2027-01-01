@@ -176,7 +176,7 @@ export function HeroGraphCanvas() {
         >
           <RotateCcw size={17} />
         </button>
-        <Link href="/playground" aria-label="Open playground">
+        <Link prefetch={false} href="/playground" aria-label="Open playground">
           <Maximize2 size={17} />
         </Link>
       </div>
